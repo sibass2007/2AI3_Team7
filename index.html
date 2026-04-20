@@ -1,118 +1,198 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Titanic Survival Predictor</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
             margin: 0;
-            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #17202a;
+            background:
+                linear-gradient(rgba(5, 22, 34, 0.62), rgba(5, 22, 34, 0.62)),
+                url("https://upload.wikimedia.org/wikipedia/commons/f/fd/RMS_Titanic_3.jpg");
+            background-position: center;
+            background-size: cover;
+        }
+
+        main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
         }
 
         .container {
-            width: 400px;
-            margin: 50px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+            width: min(100%, 460px);
+            padding: 28px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
         }
 
         h1 {
+            margin: 0 0 22px;
             text-align: center;
-            color: #333;
+            font-size: 28px;
+            color: #102a43;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
         }
 
         label {
-            font-weight: bold;
+            font-size: 14px;
+            font-weight: 700;
         }
 
-        input, select {
+        input,
+        select {
             width: 100%;
-            padding: 8px;
-            margin-top: 5px;
-            margin-bottom: 15px;
+            min-height: 42px;
+            padding: 9px 10px;
+            border: 1px solid #aab7c4;
             border-radius: 6px;
-            border: 1px solid #ccc;
+            font-size: 15px;
+            background: #ffffff;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 3px solid rgba(0, 129, 167, 0.24);
+            border-color: #0081a7;
         }
 
         button {
             width: 100%;
-            padding: 10px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 8px;
+            min-height: 46px;
+            margin-top: 18px;
+            border: 0;
+            border-radius: 6px;
+            background: #006d77;
+            color: #ffffff;
             font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
-            transition: 0.3s;
         }
 
         button:hover {
-            background: #5a67d8;
+            background: #00545c;
         }
 
         .result {
             margin-top: 20px;
+            padding: 14px;
+            border-radius: 6px;
+            background: #e6f4f1;
             text-align: center;
-            font-size: 20px;
-            font-weight: bold;
-            color: #444;
+            font-size: 18px;
+            font-weight: 700;
+            color: #123c35;
+        }
+
+        @media (max-width: 520px) {
+            main {
+                align-items: flex-start;
+                padding: 16px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
 
 <body>
+    <main>
+        <section class="container">
+            <h1>Titanic Survival Predictor</h1>
 
-<div class="container">
-    <h1>Titanic Survival Predictor</h1>
+            <form action="/predict" method="post">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="pclass">Passenger Class</label>
+                        <select id="pclass" name="pclass" required>
+                            <option value="1">1 - Upper</option>
+                            <option value="2">2 - Middle</option>
+                            <option value="3">3 - Lower</option>
+                        </select>
+                    </div>
 
-    <form action="/predict" method="post">
+                    <div class="field">
+                        <label for="sex">Sex</label>
+                        <select id="sex" name="sex" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
 
-        <label>Passenger Class:</label>
-        <select name="pclass">
-            <option value="1">1 (Upper)</option>
-            <option value="2">2 (Middle)</option>
-            <option value="3">3 (Lower)</option>
-        </select>
+                    <div class="field">
+                        <label for="age">Age</label>
+                        <input id="age" type="number" name="age" min="0" max="100" step="0.1" required>
+                    </div>
 
-        <label>Age:</label>
-        <input type="number" name="age" required>
+                    <div class="field">
+                        <label for="fare">Fare</label>
+                        <input id="fare" type="number" name="fare" min="0" step="0.01" required>
+                    </div>
 
-        <label>SibSp:</label>
-        <input type="number" name="sibsp" required>
+                    <div class="field">
+                        <label for="sibsp">SibSp</label>
+                        <input id="sibsp" type="number" name="sibsp" min="0" max="10" required>
+                    </div>
 
-        <label>Parch:</label>
-        <input type="number" name="parch" required>
+                    <div class="field">
+                        <label for="parch">Parch</label>
+                        <input id="parch" type="number" name="parch" min="0" max="10" required>
+                    </div>
 
-        <label>Fare:</label>
-        <input type="number" name="fare" step="0.01" required>
+                    <div class="field full">
+                        <label for="embarked">Embarked</label>
+                        <select id="embarked" name="embarked" required>
+                            <option value="C">Cherbourg</option>
+                            <option value="Q">Queenstown</option>
+                            <option value="S">Southampton</option>
+                        </select>
+                    </div>
+                </div>
 
-        <label>Sex:</label>
-        <select name="sex">
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-        </select>
+                <button type="submit">Predict Survival</button>
+            </form>
 
-        <label>Embarked:</label>
-        <select name="embarked">
-            <option value="C">Cherbourg</option>
-            <option value="Q">Queenstown</option>
-            <option value="S">Southampton</option>
-        </select>
-
-        <button type="submit">Predict</button>
-    </form>
-
-    {% if prediction %}
-    <div class="result">
-        Prediction: {{ prediction }}
-    </div>
-    {% endif %}
-
-</div>
-
+            {% if prediction %}
+                <div class="result">Prediction: {{ prediction }}</div>
+            {% endif %}
+        </section>
+    </main>
 </body>
 </html>

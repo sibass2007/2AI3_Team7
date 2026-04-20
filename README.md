@@ -1,137 +1,86 @@
-🚢 Titanic Survival Prediction using Machine Learning
+# Titanic Survival Prediction
 
-📌 Problem Statement
+This project predicts whether a Titanic passenger survived using a Logistic Regression machine learning model.
 
-The Titanic disaster is one of the most well-known shipwrecks in history. This project aims to predict whether a passenger survived or not based on features like age, gender, ticket class, fare, etc.
+## Team Members
 
-It is a binary classification problem solved using Machine Learning.
+- Lohar Vikram Gautamkumar (team lead)
+- Sahil Bhandare
+- Rishu Rajkumar Singh
+- R Likhith Sai
+- Bonam Sai Satya Thansush
+- Siba Sankar Sahu
+- Shubham Gupta
 
----
-TEAM MEMBERS:
+## Project Objective
 
-Lohar Vikram Gautamkumar (team lead)
-Sahil Bhandare 
-Rishu Rajkumar Singh 
-R Likhith Sai
-bonam Sai satya thansush
-Siba sankar sahu
-Shubham Gupta
----
+- Load and clean Titanic train/test datasets.
+- Convert categorical columns into model-ready numeric features.
+- Train and evaluate a Logistic Regression model.
+- Generate predictions for unseen passengers.
+- Save the trained model, scaler, and feature order for reuse in the web app.
 
-🎯 Project Objective
+## Files
 
-- Build a predictive model using Logistic Regression
-- Perform data preprocessing and feature engineering
-- Evaluate model performance
-- Generate predictions for unseen data
-- Save the trained model for future use
+- `main.py` - trains the model, evaluates it, saves predictions and model artifacts.
+- `App.py` - Flask web app for single-passenger survival prediction.
+- `index.html` - web form used by the Flask app.
+- `Titanic_train.csv` - required training dataset.
+- `Titanic_test.csv` - required test dataset for batch predictions.
+- `titanic_predictions.csv` - generated predictions from `main.py`.
+- `titanic_model.pkl`, `scaler.pkl`, `feature_columns.pkl` - generated model artifacts.
 
----
+## Requirements
 
-📂 Dataset Information
+Install the required Python packages:
 
-The dataset contains passenger details such as:
+```bash
+pip install pandas numpy scikit-learn flask
+```
 
-- PassengerId
-- Pclass (Ticket Class)
-- Name
-- Sex
-- Age
-- SibSp (Siblings/Spouses aboard)
-- Parch (Parents/Children aboard)
-- Ticket
-- Fare
-- Cabin
-- Embarked
-- Survived (Target Variable)
+## Run Training
 
----
+Place `Titanic_train.csv` and `Titanic_test.csv` in the same folder as `main.py`, then run:
 
-⚙️ Technologies Used
+```bash
+python main.py
+```
 
-- Python 🐍
-- Pandas
-- NumPy
-- Scikit-learn
-- Pickle
+This prints accuracy, confusion matrix, and classification report. It also creates:
 
----
+- `titanic_predictions.csv`
+- `titanic_model.pkl`
+- `scaler.pkl`
+- `feature_columns.pkl`
 
-🔄 Workflow
+## Run Web App
 
-1. Data Loading
+After training, or with `Titanic_train.csv` available, run:
 
-- Load training and test datasets using Pandas
+```bash
+python App.py
+```
 
-2. Data Preprocessing
+Open the local Flask URL shown in the terminal, usually:
 
-- Dropped unnecessary columns:
-  - PassengerId, Name, Ticket, Cabin
-- Handled missing values:
-  - Age → Median
-  - Embarked → Mode
-  - Fare → Median
+```text
+http://127.0.0.1:5000
+```
 
-3. Feature Encoding
+## Model Workflow
 
-- Converted categorical variables using One-Hot Encoding
-- Aligned test dataset columns with training dataset
+1. Load Titanic CSV data.
+2. Drop high-cardinality or sparse columns: `PassengerId`, `Name`, `Ticket`, `Cabin`.
+3. Fill missing values:
+   - `Age` with training median.
+   - `Embarked` with training mode.
+   - `Fare` with training median for test rows.
+4. Apply one-hot encoding with `pd.get_dummies`.
+5. Align test/web input columns to the exact training feature order.
+6. Scale numeric features with `StandardScaler`.
+7. Train `LogisticRegression`.
+8. Evaluate and save outputs.
 
-4. Feature Selection
+## Typical Accuracy
 
-- "X" → Input Features
-- "y" → Target (Survived)
-
-5. Train-Test Split
-
-- 80% Training Data
-- 20% Testing Data
-
-6. Feature Scaling
-
-- Standardized features using StandardScaler
-
-7. Model Training
-
-- Logistic Regression model trained on scaled data
-
-8. Model Evaluation
-
-- Accuracy Score
-- Confusion Matrix
-- Classification Report
-
-9. Prediction
-
-- Predictions generated for test dataset
-
-10. Model Saving
-
-- Model saved using pickle
-- Scaler saved for future transformations
-
----
-
-📊 Model Performance
-
-- Algorithm Used: Logistic Regression
-- Accuracy: ~80% (may vary slightly)
-
-Key Insights:
-
-- Females had higher survival chances
-- 1st class passengers were more likely to survive
-- Fare and age also influenced survival
-
----
-
-📁 Project Structure
-
-📦 Titanic-Survival-Prediction
- ┣ 📜 Titanic_train.csv
- ┣ 📜 Titanic_test.csv
- ┣ 📜 titanic_predictions.csv
- ┣ 📜 titanic_model.pkl
- ┣ 📜 scaler.pkl
- ┣ 📜 main.py
- ┗ 📜 README.md
+The Logistic Regression model usually reaches around 78-82% validation accuracy depending on the train/validation split.
